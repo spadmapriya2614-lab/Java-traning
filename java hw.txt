@@ -23,7 +23,9 @@ class main {
     
     }
 }
-Output:error
+output:
+123
+not a armstrong number
 
 The Ancient Temple Staircase
 Concepts: Basic recursion, base condition and recursive calls.
