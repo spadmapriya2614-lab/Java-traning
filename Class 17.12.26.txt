@@ -1,0 +1,166 @@
+Rainwater trapping:
+Tc:O(n^2)
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        int r=0;
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        for(int i=1;i<n-1;i++){
+            int lm=arr[i],rm=arr[i],a=0;
+            for(int j=i-1;j>=0;j--){
+                if(arr[j]>lm){
+                    lm=arr[j];
+                }
+            }
+            for(int j=i+1;j<n;j++){
+                if(arr[j]>rm){
+                    rm=arr[j];
+                }
+            }
+            a=Math.min(lm,rm);
+            r=r+(a-arr[i]);
+        }
+        System.out.println(r);
+       
+    }
+
+}
+output:
+10
+7
+0
+4
+2
+5
+0
+6
+4
+0
+5
+25
+
+or
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        int larr[]=new int[n];
+        int rarr[]=new int[n];
+        int r=0;
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        larr[0]=arr[0];
+        for(int i=1;i<n;i++){
+            larr[i]=Math.max(larr[i-1],arr[i]);
+        }
+        rarr[n-1]=arr[n-1];
+        for(int i=n-2;i>=0;i--){
+            rarr[i]=Math.max(rarr[i+1],arr[i]);
+        }
+        for(int i=0;i<n;i++){
+            int min=Math.min(larr[i],rarr[i]);
+            r=r+(min-arr[i]);
+        }
+        System.out.println(r);
+    }
+}
+
+OUTPUT:
+
+10
+7
+0
+4
+2
+5
+0
+6
+4
+0
+5
+25
+
+or
+(2 pointer)
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        int r=0;
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        int left=0,right=n-1,max=0,r=0;
+        while(left<right){
+            if(arr[left]<arr[right]){
+                max=Math.max(max,arr[left]);
+                r=r+(max-arr[left]);
+                left++;
+            }
+            else{
+                max=Math.max(max,arr[right]);
+                r=r+(max-arr[right]);
+                right--;
+            }
+            }
+            System.out.println(r);    
+        }
+    }
+OUTPUT:
+
+10
+7
+0
+4
+2
+5
+0
+6
+4
+0
+5
+25
+ 
+
+move all zero to end:
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        int i=0,j=0,a=0,b=0;
+        while(j<n){
+            if(arr[j]!=0){
+                int t=arr[i];
+                arr[i]=arr[j];
+                arr[j]=t;
+                i++;
+            }
+            j++;
+            System.out.print(Arrays.toString(arr)); 
+        }   
+        }
+    }
+output:
+6
+2
+0
+4
+3
+0
+7
+2 4 3 7 0 0
