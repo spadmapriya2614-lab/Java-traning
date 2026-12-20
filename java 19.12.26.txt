@@ -1,0 +1,401 @@
+The Railway Cargo Loading Challenge
+
+Problem Statement
+
+A railway logistics corporation managed by Jonathan transports cargo containers of different weights using a specially designed cargo train.
+
+The containers arrive at the loading station in a predetermined sequence, and their order cannot be changed. Each day, the train transports a consecutive group of containers whose combined weight does not exceed its carrying capacity.
+
+A container cannot be divided into smaller portions, and every container must be transported within D days.
+
+The production manager, Madhumitha, wants to hire a train with the smallest possible carrying capacity because hiring costs increase with capacity.
+
+Given the container weights and the maximum permitted delivery duration, determine the minimum train capacity required to complete the transportation.
+
+Input Format
+
+The first line contains two integers N and D representing the number of containers and the maximum permitted delivery duration.
+
+The second line contains N container weights.
+
+Output Format
+
+Print the minimum carrying capacity required to transport all containers within D days.
+
+Sample Input 1:
+10 5
+1 2 3 4 5 6 7 8 9 10
+
+Sample Output 1:
+15
+
+Sample Input 2:
+6 3
+3 2 2 4 1 4
+
+Sample Output 2:
+6
+
+Sample Input 3:
+5 4
+1 2 3 1 1
+
+Sample Output 3:
+3
+
+Constraints
+
+1 ≤ D ≤ N ≤ 10⁵
+
+1 ≤ arr[i] ≤ 10⁹
+
+The original container order must be preserved.
+
+Containers cannot be divided.
+
+Use long for carrying capacity.
+
+Expected time complexity: O(N log S), where S is the sum of all weights.
+
+Expected auxiliary space complexity: O(1).
+
+program:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int d=sc.nextInt();
+        int arr[]=new int[n];
+        int minc=0;
+        for(int i=0;i<n;i++){
+            arr[i]=sc.nextInt();
+            minc=Math.max(minc,arr[i]);
+        }
+        while(true){
+            int load=1,days=0;
+            for(int c:arr){
+                if(load+c>minc){
+                    days++;
+                    load=0;
+                }
+                load=load+c;
+            }
+            if(days<=d){
+                break;
+            }
+            else{
+                minc++;
+                countinue;
+            }
+        }
+        System.out.println(minc);
+        }
+}
+output:
+10
+5
+1 2 3 4 5 6 7 8 9 10 
+11 //15
+
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String s=sc.nextLine();
+        String srev="";
+        for(int i=0;i<s.length();i++)
+            srev=s.charAt(i)+srev;
+        int flag=0;
+        for(int i=0;i<s.length();i++){
+            if(s.charAt(i)!=srev.charAt(i)){
+                flag=1;
+                break;
+            }
+        }
+        if(flag==0)
+            System.out.println("palindrome");
+        else
+            System.out.println("not palindrome");
+        
+}
+}
+sir
+not palindrome
+
+or
+2-pointer:
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String s1=sc.nextLine();
+        int l=0,r=s1.length()-1,flag=0;
+        while(l<r){
+            if(s1.charAt(l)!=s1.charAt(r))
+                flag=1;
+                break;
+        }
+        if(flag==0)
+            System.out.println("palindrome");
+        else
+            System.out.println("not palindrome");
+        
+}
+}
+
+output:
+madam 
+palindrome
+
+The Secret Communication Analysis
+
+Concepts: String traversal, character classification and ASCII values.
+
+Problem Statement
+
+A cybersecurity organization develops a communication monitoring system under the supervision of Dr. Alexander. Every message received by the organization contains a combination of uppercase letters, lowercase letters, numerical digits, spaces and special characters.
+
+Before transferring the messages to the investigation department, his assistant, Nandhini, must prepare a statistical report describing the composition of each message.
+
+The report must separately identify the number of uppercase letters, lowercase letters, digits, spaces and special characters present in the received message.
+
+Write a Java program to generate the required communication report.
+
+Input Format
+
+A single line containing a string S representing the received message.
+
+Output Format
+
+Print five space-separated integers representing the number of uppercase letters, lowercase letters, digits, spaces and special characters, respectively.
+
+Sample Input 1:
+
+Hello World123!
+
+Sample Output 1:
+
+2 8 3 1 1
+
+Sample Input 2:
+
+JAVA2026
+
+Sample Output 2:
+
+4 0 4 0 0
+
+Sample Input 3:
+
+hello world
+
+Sample Output 3:
+
+0 10 0 1 0
+
+Sample Input 4:
+
+12345
+
+Sample Output 4:
+
+0 0 5 0 0
+
+Constraints
+
+1 ≤ S.length() ≤ 10⁵
+
+The string contains printable ASCII characters only.
+
+Every character must belong to exactly one category.
+
+Expected time complexity: O(N).
+
+Expected auxiliary space complexity: O(1).
+
+program:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String s1=sc.nextLine();
+        int upper=0,lower=0,digit=0,space=0,special=0;
+        for(int i=0;i<s1.length();i++){
+            char ch=s1.charAt(i);
+            if(ch>='A' && ch<='Z')
+                upper++;
+            else if(ch>='a' && ch<='z')
+                lower++;
+            else if(ch>='0' && ch<='9')
+                digit++;
+            else if(ch==' ')
+                space++;
+            else
+                special++;
+        
+        }
+       System.out.print(upper);
+       System.out.print(lower);
+        System.out.print(digit);
+        System.out.print(space);
+        System.out.print(special);
+        
+}
+}
+output:
+Hello World123!
+28311
+
+or
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String s1=sc.nextLine();
+        int upper=0,lower=0,digit=0,space=0,special=0;
+        for(int i=0;i<s1.length();i++){
+            char ch=s1.charAt(i);
+            if(Character.isUpperCase(ch))
+                upper++;
+            else if(Character.isLowerCase(ch))
+                lower++;
+            else if(ch>='0' && ch<='9')
+                digit++;
+            else if(ch==' ')
+                space++;
+            else
+                special++;
+        
+        }
+       System.out.print(upper);
+       System.out.print(lower);
+        System.out.print(digit);
+        System.out.print(space);
+        System.out.print(special);
+        
+}
+}
+output:
+Hello World123!
+28311
+
+Problem 3: The Unique Product Identification
+
+Concepts: Character frequency and first non-repeating character.
+
+Problem Statement
+
+A manufacturing company managed by Richard assigns a textual identification code to every product. During a quality inspection, the company introduces a special identification system that selects the first character appearing exactly once in a product's code.
+
+The quality control officer, Harini, notices that some codes contain repeated characters throughout their entire length, making it impossible to identify a suitable character.
+
+Given a product identification code, determine the first character eligible for the special identification system and its original position.
+
+Input Format
+
+A single string S containing lowercase English letters.
+
+Output Format
+
+Print the first non-repeating character and its zero-based index, separated by a space.
+
+If no such character exists, print -1.
+
+Sample Input 1:
+
+leetcode
+
+Sample Output 1:
+
+l 0
+
+Sample Input 2:
+
+aabbcddee
+
+Sample Output 2:
+
+c 4
+
+Sample Input 3:
+
+aabbcc
+
+Sample Output 3:
+
+-1
+
+Sample Input 4:
+
+swiss
+
+Sample Output 4:
+
+w 1
+
+Constraints
+
+1 ≤ S.length() ≤ 10⁵
+
+S contains lowercase English letters only.
+
+The first qualifying character must be selected.
+
+Expected time complexity: O(N).
+
+Expected auxiliary space complexity: O(1).
+
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String s1=sc.nextLine();
+        int freq[]=new int [26];
+        for(int i=0;i<s1.length();i++){
+            char ch=s1.charAt(i);
+            freq[ch-'a']++;
+        }
+       for(int i=0;i<s1.length();i++){
+           char ch=s1.charAt(i);
+           if(freq[ch-'a']==1){
+               System.out.println(ch+" "+i);
+                System.exit(0);
+           }
+           else{
+               System.out.println("-1");
+           }
+           
+       }
+       
+        
+}
+}
+
+or
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String s1=sc.nextLine();
+        int freq[]=new int [256];
+        for(int i=0;i<s1.length();i++){
+            char ch=s1.charAt(i);
+            freq[ch]++;
+        }
+       for(int i=0;i<s1.length();i++){
+           char ch=s1.charAt(i);
+           if(freq[ch]==1){
+               System.out.println(ch+" "+i);
+                System.exit(0);
+           }
+       }
+    System.out.println("-1");
+  }
+}
+output:
+swiss
+w 1    
