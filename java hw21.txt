@@ -1,0 +1,113 @@
+Problem 4: The Satellite Communication Message Decoder
+Intermediate to Advanced | Strings
+Concepts: String parsing, StringBuilder and numerical conversion.
+Problem Statement
+A space research organization develops a satellite communication system under the supervision of scientists Dr. Raymond and Ananya. Since transmitting lengthy messages through satellites consumes considerable energy, the scientists introduce a special message representation technique.
+Instead of transmitting repeated sequences of characters individually, the satellite transmits a group of lowercase letters followed by a positive integer. The integer indicates how many times the entire preceding group of letters must appear in the reconstructed message.
+For example, ab3cd2 represents ab repeated three times, followed by cd repeated twice. The repetition count may contain multiple digits, and the encoded message may contain several independent groups.
+Given an encoded satellite message, write a Java program to reconstruct its original representation without unnecessary string-copying operations.
+Input Format
+A single string S representing the encoded satellite message.
+Output Format
+Print the completely decoded message.
+
+ Problem 4 — Sample Test Cases
+Sample Input 1:
+ab3cd2
+Sample Output 1:
+abababcdcd
+Sample Input 2:
+a3b2c4
+Sample Output 2:
+aaabbcccc
+Sample Input 3:
+java2
+Sample Output 3:
+javajava
+Sample Input 4:
+x12
+Sample Output 4:
+xxxxxxxxxxxx
+Sample Input 5:
+ab1cd1ef1
+Sample Output 5:
+abcdef
+Sample Input 6:
+abc2x3yz2
+Sample Output 6:
+abcabcxxxyzyz
+Constraints
+•	2 ≤ S.length() ≤ 10⁵
+•	Only lowercase English letters and numerical digits are allowed.
+•	Every group contains at least one letter followed by a positive integer.
+•	1 ≤ repetition count ≤ 1000; counts may contain multiple digits.
+•	Every message is valid; decoded length does not exceed 10⁶.
+•	Avoid repeated string concatenation using + inside loops.
+•	Expected time: O(N + L); space: O(L), including output, where L is decoded length.
+
+
+program:
+
+
+import java.util.*;
+class Main{
+public static void main(String[] args){
+    Scanner sc=new Scanner(System.in);
+    String s=sc.next();
+    String word="",result="";
+    int num=0;
+    for(int i=0;i<s.length();i++){
+        char ch=s.charAt(i);
+        if(ch>='a' && ch<='z'){
+            word+=ch;
+        }else{
+            num=0;
+            while(i<s.length() && s.charAt(i)>='0' && s.charAt(i)<='9'){
+                num=num*10+(s.charAt(i)-'0');
+                i++;
+            }
+            for(int j=0;j<num;j++)
+                result+=word;
+            word="";
+            i--;
+        }
+    }
+    System.out.println(result);
+}
+}
+output:
+a3b4c2
+aaabbbbcc
+
+
+2.program:
+import java.util.*;
+class Main{
+public static void main(String[] args){
+    Scanner sc=new Scanner(System.in);
+    String s=sc.next();
+    String result="";
+    int count=0;
+    for(int i=0;i<s.length();i++){
+        int flag=0;
+        for(int j=0;j<result.length();j++){
+            if(s.charAt(i)==result.charAt(j)){
+                flag=1;
+                break;
+            }
+        }
+        if(flag==0){
+            result+=s.charAt(i);
+        }else{
+            count++;
+        }
+    }
+    System.out.println(result);
+    System.out.println(count);
+}
+}
+output:
+banana
+ban
+3
+
